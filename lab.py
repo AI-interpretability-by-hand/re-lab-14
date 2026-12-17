@@ -3,10 +3,6 @@ import json
 import math
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -20,8 +16,7 @@ def lab14(rng):
     x = [.8, .2]
     dictionary = [(1, 0), (0, 1), (-1, 0)]
     def forward(bias, top_one=False):
-        # TODO f · See README.md for the exercise.
-        f = todo("f")
+        f = [max(dot(x, d)+b, 0) for d, b in zip(dictionary, bias)]
         if top_one:
             k = f.index(max(f))
             f = [v if j == k else 0. for j, v in enumerate(f)]
